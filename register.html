@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+
+<style>
+
+body{
+ font-family:Arial;
+ background:#f2f2f2;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ height:100vh;
+}
+
+.box{
+ background:#fff;
+ padding:30px;
+ width:320px;
+ border-radius:15px;
+ text-align:center;
+ box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+h2{
+ margin-bottom:15px;
+}
+
+input{
+ width:100%;
+ padding:10px;
+ margin:8px 0;
+ border-radius:8px;
+ border:1px solid #ccc;
+}
+
+button{
+ width:100%;
+ padding:10px;
+ background:#ff4fa3;
+ color:#fff;
+ border:none;
+ border-radius:25px;
+ cursor:pointer;
+ font-weight:bold;
+ margin-top:10px;
+}
+
+button:hover{
+ background:#ff1f8c;
+}
+
+.msg{
+ font-size:13px;
+ margin-top:6px;
+}
+
+.green{color:green;}
+.red{color:red;}
+
+.link{
+ margin-top:12px;
+ font-size:14px;
+}
+
+.link a{
+ color:#ff4fa3;
+ text-decoration:none;
+ font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>❤️สมัครสมาชิกก่อนนะ❤️</h2>
+
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+
+<button onclick="register()">สมัคร</button>
+
+<p id="msg" class="msg"></p>
+
+<div class="link">
+ มีบัญชีแล้ว?  
+ <a href="login.html">เข้าสู่ระบบ</a>
+</div>
+
+</div>
+
+
+<script>
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+function register(){
+
+ let u = user.value;
+ let p = pass.value;
+
+ if(u==="" || p===""){
+  msg.innerText="กรอกให้ครบ";
+  msg.className="msg red";
+  return;
+ }
+
+ let found = users.find(x=>x.user===u);
+
+ if(found){
+  msg.innerText="ชื่อซ้ำแล้ว";
+  msg.className="msg red";
+  return;
+ }
+
+ users.push({user:u,pass:p});
+
+ localStorage.setItem("users",JSON.stringify(users));
+
+ msg.innerText="สมัครเเล้วไป เข้าสู่ระบบ ได้เลยจร้าาา";
+ msg.className="msg green";
+
+ user.value="";
+ pass.value="";
+}
+
+</script>
+
+</body>
+</html>

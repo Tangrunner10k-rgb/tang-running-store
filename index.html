@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ตังวิ่งไปขายไป | TANG RUNNING STORE</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="icon" href="logo-black.png">
+
+</head>
+
+<body>
+
+<div id="bg-watermark"></div>
+
+<header class="main-header">
+
+    <button onclick="logout()" class="btn-main">ออกจากระบบ</button>
+
+
+    <div class="logo-box">
+
+        <img src="logo-black.png" class="logo-img">
+
+        <div class="shop-title">
+            <h1>TANG RUNNING STORE</h1>
+            <p>ตังวิ่งไปขายไป</p>
+        </div>
+
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ค้นหารองเท้า...">
+    </div>
+
+    <div class="cart-icon" id="cartIcon" onclick="openCart()">
+        🛒 <span id="cartCount">0</span> |
+        <span id="cartTotal">0</span> บาท
+    </div>
+
+</header>
+
+<nav class="filter-bar">
+
+ <!-- หมวดโปร -->
+ <button onclick="filterProducts('all')">📦 ทั้งหมด</button>
+ <button onclick="filterProducts('best')">🔥 ขายดี</button>
+ <button onclick="filterProducts('sale')">💸 ลดราคา</button>
+ <button onclick="filterProducts('gift')">🎁 1 แถม 1</button>
+
+ <br><br>
+
+ <!-- แบรนด์ -->
+ <button onclick="filterBrand('all')">ทั้งหมด</button>
+ <button onclick="filterBrand('361')">361°</button>
+ <button onclick="filterBrand('asics')">ASICS</button>
+ <button onclick="filterBrand('mizuno')">MIZUNO</button>
+ <button onclick="filterBrand('qiaodan')">QIAODAN</button>
+ <button onclick="filterBrand('ving')">VING</button>
+
+</nav>
+
+
+<main>
+
+<section id="productArea" class="product-grid">
+
+</section>
+
+</main>
+
+<!-- CART MODAL -->
+<div id="cartModal" class="modal">
+
+    <div class="modal-box">
+
+        <h2>🛒 ตะกร้าสินค้า</h2>
+
+        <div id="cartList"></div>
+
+        <div class="cart-summary">
+
+            <h3>รวมทั้งหมด: <span id="finalPrice">0</span> บาท</h3>
+
+        </div>
+
+        <div class="modal-btn-group">
+
+            <button class="btn-main" onclick="openCheckout()">ไปชำระเงิน</button>
+
+            <button class="btn-close" onclick="closeCart()">ปิด</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal" class="modal">
+
+    <div class="modal-box">
+
+        <h2>📝 ข้อมูลลูกค้า</h2>
+
+        <div class="form-group">
+
+            <label>ชื่อ - นามสกุล</label>
+            <input type="text" id="customerName">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>เบอร์โทรศัพท์</label>
+            <input type="text" id="customerPhone">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>ที่อยู่จัดส่ง</label>
+            <textarea id="customerAddress"></textarea>
+
+        </div>
+
+        <h3>💳 วิธีชำระเงิน</h3>
+
+        <div class="payment-group">
+
+            <label><input type="radio" name="payment" value="เก็บเงินปลายทาง"> เก็บเงินปลายทาง</label>
+
+            <label><input type="radio" name="payment" value="โอนเงิน"> โอนเงิน</label>
+
+            <label><input type="radio" name="payment" value="บัตรเครดิต"> บัตรเครดิต</label>
+
+        </div>
+
+        <div class="modal-btn-group">
+
+            <button class="btn-main" onclick="confirmOrder()">ยืนยันคำสั่งซื้อ</button>
+
+            <button class="btn-close" onclick="closeCheckout()">ยกเลิก</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="successModal" class="modal">
+
+    <div class="modal-box">
+
+        <h2>🎉 สั่งซื้อสำเร็จ</h2>
+
+        <div id="receiptArea"></div>
+
+        <div class="modal-btn-group">
+
+            <button class="btn-main" onclick="resetSystem()">กลับหน้าแรก</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <p>© 2026 ตังวิ่งไปขายไป | TANG RUNNING STORE</p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
